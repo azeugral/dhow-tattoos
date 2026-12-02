@@ -62,7 +62,7 @@
   /* ---------- cicatrizadas ---------- */
   var CIC = [['c13','Jesus no ombro'],['c21','Guiado por Deus na mão'],['c20','Jesus na perna'],['c07','Retratos e letras no peito'],['c08','Braço religioso'],['c03','Antebraço em pele morena'],['c11','Letras no pescoço'],['c15','Letras no antebraço']];
   var cic = d.getElementById('cic');
-  CIC.forEach(function (c) { var f = d.createElement('figure'); f.className = 'rev'; f.innerHTML = '<div class="fr"><img src="img/c/' + c[0] + '.webp" alt="' + c[1] + ', tatuagem cicatrizada" width="720" height="900"></div><figcaption>' + c[1] + '</figcaption>'; cic.appendChild(f); });
+  CIC.forEach(function (c) { var f = d.createElement('figure'); f.className = 'rev'; f.innerHTML = '<div class="fr"><img src="img/c/' + c[0] + '.webp" alt="' + c[1] + ', tatuagem cicatrizada" width="720" height="900"></div>'; cic.appendChild(f); });
 
   /* ---------- portfólio ---------- */
   var grade = d.getElementById('grade'), mais = d.getElementById('mais'), filtro = 'todos';
@@ -92,9 +92,9 @@
   });
 
   /* lightbox */
-  var lb = d.getElementById('lb'), lbImg = d.getElementById('lbImg'), lbCap = d.getElementById('lbCap'), at = 0, lista = [];
+  var lb = d.getElementById('lb'), lbImg = d.getElementById('lbImg'), at = 0, lista = [];
   function abrirLb(i) { lista = visiveis().map(function (el) { return +el.dataset.i; }); at = Math.max(0, lista.indexOf(i)); mostrar(); lb.hidden = false; d.body.style.overflow = 'hidden'; }
-  function mostrar() { var p = OBRAS[lista[at]]; lbImg.src = 'img/g/' + p.c + '.webp'; lbImg.alt = p.t + ', tatuagem de Dhow Tattoos'; lbCap.textContent = p.t; }
+  function mostrar() { var p = OBRAS[lista[at]]; lbImg.src = 'img/g/' + p.c + '.webp'; lbImg.alt = p.t + ', tatuagem de Dhow Tattoos'; }
   function passo(n) { at = (at + n + lista.length) % lista.length; mostrar(); }
   function fechar() { lb.hidden = true; d.body.style.overflow = ''; }
   grade.addEventListener('click', function (e) { var f = e.target.closest('.item'); if (f) abrirLb(+f.dataset.i); });
